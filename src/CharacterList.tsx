@@ -55,8 +55,8 @@ export default function CharacterList() {
       <table>
         <thead>
           <tr>
-            {columns.map((col, idx) => (
-              <th key={idx}>{typeof col.header === 'string' ? col.header : ''}</th>
+            {columns.map((col, index) => (
+              <th key={index}>{typeof col.header === 'string' ? col.header : ''}</th>
             ))}
           </tr>
         </thead>
@@ -65,7 +65,7 @@ export default function CharacterList() {
             <tr key={row.id} onClick={() => handleRowClick(row)} style={{ cursor: 'pointer' }}>
               {row.getVisibleCells().map((cell) => (
                 <td>
-                  {cell.column.id === 'image' ? <img src={cell.getValue()  as string} style={{height: 50, width: 50, borderRadius: "8px"}} alt={cell.getValue() as string} width={200} /> : cell.getValue() as string}
+                  {cell.column.id === 'image' ? <img src={cell.getValue() as string} style={{height: 50, width: 50, borderRadius: "8px"}} alt={cell.getValue() as string} width={200} /> : cell.getValue() as string}
                 </td>                
               ))}
             </tr>
